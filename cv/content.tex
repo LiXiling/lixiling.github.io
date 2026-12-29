@@ -2,7 +2,8 @@
 % macros only; style-sheets.tex decides how they look.
 %
 %   \ifacademic ... \fi       full academic CV only
-%   \ifresume ... \fi         industry résumé only
+%   \ifresume ... \fi         résumés only (industry and research)
+%   \ifresearch ... \fi       research-internship résumé only
 %   \Todo{...}                missing information, printed in red
 %
 % Publications come from pubs.tex (generated from the website).
@@ -10,27 +11,36 @@
 
 \MakeHeader
 
+\ifresearch
+\Summary{%
+  Robot learning researcher and PhD candidate at KIT's Intuitive Robots Lab (advisor: Rudolf Lioutikov), building interpretable
+  robot policies and the datasets, benchmarks and real-robot stacks to test them. Papers at ICLR, CoRL, CVPR,
+  ICRA, RSS and NeurIPS.}
+\else
 \Summary{%
   Robot learning researcher and PhD candidate at the Intuitive Robots Lab, Karlsruhe Institute of
   Technology, advised by Rudolf Lioutikov. I give robot policies interpretable building blocks: concepts
-  for what they perceive, primitives for how they move. Papers at CoRL, CVPR,
-  ICRA, RSS and NeurIPS; reviewer for the major robot learning and machine learning venues.}
+  for what they perceive, primitives for how they move. Papers at ICLR, CoRL,
+  CVPR, ICRA, RSS and NeurIPS; reviewer for the major robot learning and machine learning venues.}
+\fi
 
 \Section{Experience}
 
 \Entry{2022 – now}{PhD Researcher}{Intuitive Robots Lab, Karlsruhe Institute of Technology}{Karlsruhe, Germany}{%
   \begin{Highlights}
     \item Research on concept-aware robot policies: interpretable building blocks for what robots perceive
-      (visual affordances; prototypes such as HyperPG, probabilistic prototypes on the hypersphere) and how
-      they move (force-aware movement primitives; libraries of demonstrated motions, MPQ).
+      (visual affordances; probabilistic prototypes on the hypersphere) and how they move (force-aware
+      movement primitives; libraries of demonstrated motions, MPQ)\ifdefined\CVcurrentwork\CVcurrentwork\fi.
     \item One of the lab's first PhD researchers, helping build it up since its founding in 2022, including
       its bimanual robot learning stack: microservices from WebXR teleoperation and data processing to
       policy deployment on Franka Research 3 Duo.
-    \item Papers at CoRL, CVPR, ICRA, RSS and NeurIPS, including datasets and benchmarks for robot vision
-      and bimanual manipulation.
+    \ifresearch\else
+    \item Papers at ICLR, CoRL, CVPR, ICRA, RSS and NeurIPS, including datasets and benchmarks for robot
+      vision and bimanual manipulation.
+    \fi
     \ifresume
     \item Teaching assistant for the Explainable AI lecture; co-teaches seminars and lab courses on
-      explainable AI, behavior foundation models and robot learning; supervised 9 Bachelor's and Master's
+      explainable AI, behavior foundation models and robot learning; supervised 11 Bachelor's and Master's
       theses, one published at ICRA 2025.
     \fi
   \end{Highlights}}
@@ -43,14 +53,24 @@
       training and deployment.
   \end{Highlights}}
 
+\ifresearch
+\ShortEntry{2013 – 2017}{Research Working Student}{SAP, Big Data Intelligence and Research}
+\else
 \Entry{2013 – 2017}{Research Working Student}{SAP, Big Data Intelligence and Research}{}{}
+\fi
+
+\ifresearch
+  \Section{Selected Publications}
+  \PubList{selected}{}
+  \MorePubs
+\fi
 
 \Section{Education}
 
 \Entry{2018 – 2022}{M.Sc. Computer Science}{Karlsruhe Institute of Technology}{Karlsruhe, Germany}{%
   \begin{Highlights}
-    \item Thesis: \emph{Imitation Learning for Versatile Robot Manipulation} (Autonomous Learning Robots Lab).
-      Research assistant at the Human-Centered Systems Lab and the Autonomous Learning Robots Lab.
+    \item Thesis: \emph{Imitation Learning for Versatile Robot Manipulation}, published as a first-author paper
+      at ICRA 2023. Research assistant at the Human-Centered Systems Lab and the Autonomous Learning Robots Lab.
   \end{Highlights}}
 
 \Entry{2013 – 2018}{B.Sc. Computer Science}{TU Darmstadt}{Darmstadt, Germany}{%
@@ -59,10 +79,12 @@
       (Fraunhofer SIT). Exchange student at Tongji University, Shanghai.
   \end{Highlights}}
 
+\ifresearch\else
 \ifresume
   \Section{Selected Publications}
   \PubList{selected}{}
   \MorePubs
+\fi
 \fi
 \ifacademic
   \Section{Publications}
@@ -75,8 +97,7 @@
 \Section{Talks \& Service}
 
 \ifresume
-\SkillRow{Talk}{\emph{Towards Concept-Aware Robot Policies}, Shanghai Research Institute for Intelligent
-  Autonomous Systems, Tongji University, Apr 2026}
+\SkillRow{Talk}{\emph{Towards Concept-Aware Robot Policies}, Tongji University, Shanghai, Apr 2026}
 \else
 \Entry{Apr 2026}{Towards Concept-Aware Robot Policies}{Shanghai Research Institute for Intelligent Autonomous
   Systems, Tongji University}{Shanghai, China}{}
@@ -98,7 +119,7 @@
   2024 – 2026. Introduction to PyTorch, MuJoCo benchmarks and the tools of robot learning research.}
 
 \Section{Thesis Supervision}
-\Note{Supervised 9 Bachelor's and Master's theses, including:}
+\Note{Supervised 11 Bachelor's and Master's theses, including:}
 
 \Thesis{M.Sc.}{Force-Aware Robot Manipulation using Movement Primitives}{Paul Lödige}{published at ICRA 2025}
 \Thesis{M.Sc.}{Concept Motivated Prototypes: Learning Concept Representations with Probabilistic Prototypes}{Korbinian Rudolf}{}
@@ -106,8 +127,13 @@
 
 \ifresume\Section{Skills \& Interests}\else\Section{Skills}\fi
 
-\SkillRow{Robot learning}{Python, PyTorch, LeRobot, starVLA, MuJoCo, Weights \& Biases}
+\ifresearch
+\SkillRow{Real robots}{bimanual Franka Research 3 Duo and Franka Panda; WebXR teleoperation; ROS~2}
+\SkillRow{Robot learning}{PyTorch, LeRobot, starVLA (VLA training and deployment), MuJoCo, ManiSkill3}
+\else
+\SkillRow{Robot learning}{Python, PyTorch, LeRobot, starVLA, MuJoCo, ManiSkill3, Weights \& Biases}
 \SkillRow{Robotics \& infrastructure}{ROS~2, Docker, Franka Panda, Franka Research 3 Duo, WebXR}
+\fi
 \SkillRow{Languages}{German (native), Chinese (bilingual), English (professional)}
 
 \ifresume

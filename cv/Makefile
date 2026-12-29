@@ -1,6 +1,6 @@
 # Builds both CV variants into build/. `make publish` copies the one-page CV
 # the website links to into this folder; the academic CV stays in build/. Requires TeX Live (xelatex, latexmk).
-VARIANTS := resume-sheets cv-sheets
+VARIANTS := resume-sheets resume-research cv-sheets
 
 all: $(VARIANTS:%=build/%.pdf)
 

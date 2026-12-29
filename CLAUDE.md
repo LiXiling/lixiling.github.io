@@ -96,8 +96,10 @@ built from one source into two PDFs (`make` in `cv/`, output in `cv/build/`, git
 `make publish` copies the one-page CV to `cv/Maximilian_Xiling_Li_CV.pdf`, which is committed and
 linked from the website (opens in a new tab) — rerun it after any CV or publication change so it
 doesn't go stale. The academic CV is built but not published; use it for academic applications. Variants:
-`resume-sheets` — one-page industry résumé (compact paper entries, no summary) and `cv-sheets` — full
-academic CV (all papers, teaching, supervision).
+`resume-sheets` — one-page industry résumé (compact paper entries, no summary), `resume-research` —
+one-page research-internship résumé (`\ifresearch`: short profile, robot learning papers before education,
+older roles in one line, hands-on skills; not published) and `cv-sheets` — full academic CV (all papers,
+teaching, supervision).
 
 - `profile.tex` — contact details and `\CVselectedpubs` (résumé paper ids)
 - `content.tex` — all CV text, written with semantic macros; `\ifresume` / `\ifacademic` for variants;

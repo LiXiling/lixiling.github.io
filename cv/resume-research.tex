@@ -1,0 +1,13 @@
+% research-internship résumé, Sheets-style design: robot learning papers first, a short profile,
+% older roles in one line, no interests. Build: make (or latexmk -xelatex resume-research.tex)
+\documentclass[10pt,a4paper]{article}
+\input{profile}
+\renewcommand{\CVselectedpubs}{mpq,sparc,sir,duobench,fa-prodmp,beso}
+% Unpublished work (\CVcurrentwork) lives in the git-ignored private/ folder.
+\InputIfFileExists{private/research-extra.tex}{}{}
+\input{style-sheets}
+\resumetrue
+\researchtrue
+\begin{document}
+\input{content}
+\end{document}
