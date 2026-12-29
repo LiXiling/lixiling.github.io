@@ -38,6 +38,9 @@ def main():
         title = text(re.search(r"<h3>(.*?)</h3>", body, re.S).group(1))
         authors = [a.strip() for a in text(re.search(r'<p class="authors">(.*?)</p>', body, re.S).group(1)).split(",")]
         venue = text(re.search(r'<span class="venue-full">(.*?)</span>', body, re.S).group(1))
+        if venue.endswith("(to appear)"):  # accepted, not yet published
+            venue = venue.removesuffix("(to appear)").rstrip()
+            year = f"{year} (to appear)"
         venue = re.sub(r",\s*\d{4}$", "", venue)  # year is its own field
         if venue_key == "Preprint":
             group, badge = "preprint", "Preprint"

@@ -14,7 +14,7 @@ Fonts: Instrument Sans (headings, name, tagline via `--font-display`), Inter (te
 
 ## Version Control
 
-Plain git. (Jujutsu was used earlier; this checkout has no `.jj`. `jj git init` would colocate it again.)
+Git, with a colocated Jujutsu (`jj`) repo in some checkouts; either works. Prefer `jj` where `.jj/` exists.
 
 ## Development
 
@@ -52,8 +52,10 @@ A posts section existed before and was removed while empty; it can be restored f
 
 To add a publication: copy an `<li class="pub">` in `publications.html` (instructions in the comment
 above the list). Keep `id`, `data-year`, `data-venue` (= badge text, or `Preprint`) and the year/total
-counts in sync. The home-page research chips and paper rail link to publications by `#id`; rail cards
-repeat the full title and author list, so keep them identical to `publications.html`.
+counts in sync. Accepted papers keep their venue badge; end `venue-full` with ", YEAR (to appear)"
+(and the rail card's year with "· to appear") until the proceedings are out — the CV picks it up.
+The home-page research chips and paper rail link to publications by `#id`; rail cards repeat the
+full title and author list, so keep them identical to `publications.html`.
 
 Search: page titles, meta descriptions (≤155 chars), the Person JSON-LD on the home page and the
 ScholarlyArticle JSON-LD on the publications page carry the keywords. The publications JSON-LD mirrors
